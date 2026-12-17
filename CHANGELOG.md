@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Notas do fork (daniloblima)
+
+Este cabeçalho fica sem colchetes de propósito: o `release.yml` tira a versão do primeiro `## [x.y.z]` do arquivo, e uma entrada com colchetes aqui mudaria a versão publicada.
+
+### 17/12/2026 - App parou de atualizar; fork sincronizado com o original v1.4.0
+
+Problema: o ClaudeMeter instalado (v1.3.0 do fork, de fevereiro) parou de atualizar o uso.
+
+Causa provável: quando uma janela de uso não tem consumo, o claude.ai devolve `resets_at: null`. O mapeador em `UsageAPIResponse.swift` tratava isso como campo obrigatório ausente e bloqueava a atualização inteira. O original corrigiu em 18/05/2026 (commit c385a9a, v1.3.1). Não confirmado pela mensagem de erro do app, que não grava nada no log do macOS; chave de sessão do claude.ai vencida é a segunda hipótese. A chave do Claude Code não tem relação: o app usa o cookie `sessionKey` do claude.ai.
+
+Solução: merge de `upstream/main` (15 commits, até a v1.4.0) sem conflito. O horário de reinício em São Paulo (`resetTimeFormatted` em `UsageLimit.swift`, usado em `UsageCardView.swift`) foi preservado. Push feito e testes do GitHub Actions passaram.
+
+Pendente: gerar o app. Não há Xcode nesta máquina, e o workflow `Release ClaudeMeter` (run 50150044766) falhou duas vezes, às 17h27 e 17h42, porque o GitHub não alocou runner macOS por falta de capacidade. Próximo passo: rodar `gh run rerun 50150044766 -R daniloblima/ClaudeMeter`, baixar o zip da release v1.4.0 do fork e substituir `/Applications/ClaudeMeter.app`. Alternativa, se continuar falhando: instalar a v1.4.0 do original (sem o horário de São Paulo) até a do fork sair.
+
 ## [1.4.0] - 2026-05-19
 
 ### Added
