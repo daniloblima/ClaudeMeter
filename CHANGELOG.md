@@ -21,6 +21,8 @@ Pendente: gerar o app. Não há Xcode nesta máquina, e o workflow `Release Clau
 
 18/12/2026: terceira tentativa, às 08h51, falhou do mesmo jeito. O workflow `Test` do commit de 17/12 às 18h16 também falhou por falta de runner. Em 17/12 às 17h27 um `Test` conseguiu runner `macos-latest` e passou em 2 minutos, então a falta de capacidade é intermitente e não bloqueio da conta.
 
+18/12/2026, 10h56: Danilo rodou "Re-run all jobs" pela página do GitHub e a release v1.4.0 do fork saiu às 10h29. Zip baixado em `_trabalho/release-1.4.0/`, versão 1.4.0 conferida no `Info.plist` e `America/Sao_Paulo` presente no binário. O app antigo foi para `_trabalho/backups/ClaudeMeter-1.3.0.app`, e o novo foi instalado em `/Applications` e aberto.
+
 ## [1.4.0] - 2026-05-19
 
 ### Added
