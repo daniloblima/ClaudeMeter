@@ -39,6 +39,20 @@ Pendente em 18/12/2026, 11h33: gerar o app da 1.4.1. O run 50311009823 falhou du
 
 Descoberta: apesar do `-arch x86_64 -arch arm64` no workflow, o binário gerado no runner Intel saiu só `x86_64` (`lipo -archs`). Roda no M3 Pro pelo Rosetta, que está instalado. Se o original aceitar a correção, ou se a fila arm64 voltar, vale voltar o `runs-on` para `macos-latest` e gerar de novo, para ter o binário nativo. O binário só Intel é solução provisória, porque depende do Rosetta.
 
+18/12/2026, 15h54: Danilo confirmou que a 1.4.1 está funcionando, com os números de uso aparecendo.
+
+### Como gerar a versão nativa para Mac com chip da Apple, quando precisar
+
+Para retomar no futuro. Hoje a 1.4.1 instalada é só Intel e roda pelo Rosetta.
+
+1. Voltar a linha 8 do `.github/workflows/release.yml` de `runs-on: macos-15-intel` para `runs-on: macos-latest`.
+2. Acrescentar no `CHANGELOG.md` uma entrada `## [1.4.2] - AAAA-MM-DD` acima da `[1.4.1]`, porque o workflow tira a versão do primeiro `## [x.y.z]` e não regrava uma release com tag que já existe.
+3. Commit, push e rodar o workflow `Release ClaudeMeter` (`gh workflow run release.yml -R daniloblima/ClaudeMeter --ref main`, ou o botão "Run workflow" na aba Actions do GitHub).
+4. Se faltar runner arm64 de novo ("The job was not acquired by Runner of type hosted"), tentar outro dia ou voltar para a fila Intel.
+5. Baixar o zip da release, conferir com `lipo -archs ClaudeMeter.app/Contents/MacOS/ClaudeMeter` que aparece `arm64`, guardar o app atual em `_trabalho/backups/` e instalar em `/Applications`. O Mac vai pedir a senha das Chaves uma vez: "Permitir Sempre".
+
+Outra saída: se o autor original aceitar o PR #41 (issue #40), trazer o `upstream/main` com merge, como em 17/12, e gerar a partir daí.
+
 ## [1.4.1] - 2026-12-18
 
 ### Fixed
