@@ -23,6 +23,23 @@ Pendente: gerar o app. Não há Xcode nesta máquina, e o workflow `Release Clau
 
 18/12/2026, 10h56: Danilo rodou "Re-run all jobs" pela página do GitHub e a release v1.4.0 do fork saiu às 10h29. Zip baixado em `_trabalho/release-1.4.0/`, versão 1.4.0 conferida no `Info.plist` e `America/Sao_Paulo` presente no binário. O app antigo foi para `_trabalho/backups/ClaudeMeter-1.3.0.app`, e o novo foi instalado em `/Applications` e aberto.
 
+### 18/12/2026 - v1.4.0 instalada continuou falhando: "Server returned invalid response"
+
+Problema: com a v1.4.0 instalada e a chave de sessão recolocada, o app mostrava "Server returned invalid response".
+
+Causa (confirmada pela issue #40 do original, aberta em 18/12/2026): desde cerca de 16/12/2026 o claude.ai devolve `resets_at` sem fração de segundo (`2026-12-17T06:20:00+00:00`). O `ISO8601DateFormatter` com `.withFractionalSeconds` devolve `nil` para esse formato, o mapeador lança `MappingError.missingCriticalField`, e o `UsageService` converte em `NetworkError.invalidResponse`. Nada vai para o log, porque o HTTP é 200 e o JSON decodifica. A hipótese de 17/12 (`resets_at: null`) era um problema real, mas não o deste caso. Instalar a versão oficial não resolveria, porque o código é o mesmo nesse trecho.
+
+Solução: aplicado o PR #41 do original (lukecoopz, ainda não aceito pelo autor em 18/12): tenta o formato com fração e depois o sem fração. O mesmo PR tira o `kSecAttrAccessGroup` literal `$(AppIdentifierPrefix)com.claudemeter`, que nunca se expandia e atrapalhava gravar a chave em build sem assinatura. Versão 1.4.1.
+
+Lição: antes de culpar fork ou chave, olhar as issues abertas do original. O erro genérico do app esconde a causa, e quem usa o original costuma reportar no mesmo dia.
+
+## [1.4.1] - 2026-12-18
+
+### Fixed
+
+- Parse `resets_at` timestamps without fractional seconds (upstream PR #41)
+- Keychain queries no longer pass an unexpanded access group literal
+
 ## [1.4.0] - 2026-05-19
 
 ### Added
