@@ -33,6 +33,8 @@ Solução: aplicado o PR #41 do original (lukecoopz, ainda não aceito pelo auto
 
 Lição: antes de culpar fork ou chave, olhar as issues abertas do original. O erro genérico do app esconde a causa, e quem usa o original costuma reportar no mesmo dia.
 
+Pendente em 18/12/2026, 11h33: gerar o app da 1.4.1. O run 50311009823 falhou duas vezes, às 11h03 e às 11h18, por falta de runner macOS. Próximo passo: "Re-run all jobs" na página do run (ou `gh run rerun 50311009823 -R daniloblima/ClaudeMeter`), baixar `ClaudeMeter-1.4.1.zip`, guardar o app 1.4.0 em `_trabalho/backups/` e instalar em `/Applications`.
+
 ## [1.4.1] - 2026-12-18
 
 ### Fixed
