@@ -35,6 +35,10 @@ Lição: antes de culpar fork ou chave, olhar as issues abertas do original. O e
 
 Pendente em 18/12/2026, 11h33: gerar o app da 1.4.1. O run 50311009823 falhou duas vezes, às 11h03 e às 11h18, por falta de runner macOS. Próximo passo: "Re-run all jobs" na página do run (ou `gh run rerun 50311009823 -R daniloblima/ClaudeMeter`), baixar `ClaudeMeter-1.4.1.zip`, guardar o app 1.4.0 em `_trabalho/backups/` e instalar em `/Applications`.
 
+18/12/2026, 15h38: resolvido o gargalo do GitHub. Danilo tentou o re-run várias vezes à tarde, sem sucesso. O `release.yml` passou de `runs-on: macos-latest` (fila arm64, sem capacidade) para `macos-15-intel`. Pegou runner na hora e gerou a v1.4.1 em 4 minutos. Instalada em `/Applications`, com a 1.4.0 guardada em `_trabalho/backups/ClaudeMeter-1.4.0.app`.
+
+Descoberta: apesar do `-arch x86_64 -arch arm64` no workflow, o binário gerado no runner Intel saiu só `x86_64` (`lipo -archs`). Roda no M3 Pro pelo Rosetta, que está instalado. Se o original aceitar a correção, ou se a fila arm64 voltar, vale voltar o `runs-on` para `macos-latest` e gerar de novo, para ter o binário nativo. O binário só Intel é solução provisória, porque depende do Rosetta.
+
 ## [1.4.1] - 2026-12-18
 
 ### Fixed
