@@ -19,6 +19,8 @@ Solução: merge de `upstream/main` (15 commits, até a v1.4.0) sem conflito. O 
 
 Pendente: gerar o app. Não há Xcode nesta máquina, e o workflow `Release ClaudeMeter` (run 50150044766) falhou duas vezes, às 17h27 e 17h42, porque o GitHub não alocou runner macOS por falta de capacidade. Próximo passo: rodar `gh run rerun 50150044766 -R daniloblima/ClaudeMeter`, baixar o zip da release v1.4.0 do fork e substituir `/Applications/ClaudeMeter.app`. Alternativa, se continuar falhando: instalar a v1.4.0 do original (sem o horário de São Paulo) até a do fork sair.
 
+18/12/2026: terceira tentativa, às 08h51, falhou do mesmo jeito. O workflow `Test` do commit de 17/12 às 18h16 também falhou por falta de runner. Em 17/12 às 17h27 um `Test` conseguiu runner `macos-latest` e passou em 2 minutos, então a falta de capacidade é intermitente e não bloqueio da conta.
+
 ## [1.4.0] - 2026-05-19
 
 ### Added
