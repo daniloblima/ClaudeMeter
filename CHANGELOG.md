@@ -53,6 +53,16 @@ Para retomar no futuro. Hoje a 1.4.1 instalada é só Intel e roda pelo Rosetta.
 
 Outra saída: se o autor original aceitar o PR #41 (issue #40), trazer o `upstream/main` com merge, como em 17/12, e gerar a partir daí.
 
+### 21/12/2026 - Versão nativa gerada (1.4.2) sem depender da fila arm64
+
+O roteiro acima foi seguido às 14h55: `runs-on` de volta para `macos-latest` e entrada `[1.4.2]`. O run 50863386346 ficou 15 minutos sem runner arm64 e falhou, como em 17 e 18/12.
+
+Solução: gerar o app para chip da Apple no próprio runner Intel. Na 1.4.1 o binário saiu só `x86_64` porque o xcodebuild considerou só um dos `-arch` repetidos. O `release.yml` passou a usar `ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO` e voltou para `macos-15-intel`. Run 50866365373, 3 minutos. `lipo -archs` mostra `x86_64 arm64`. Instalada às 15h15 em `/Applications`; `lsappinfo` confirma `Arch=ARM64`, nativo. A 1.4.1 está em `_trabalho/backups/ClaudeMeter-1.4.1.app`.
+
+Isso substitui o roteiro acima: a configuração atual do `release.yml` já gera o app universal pela fila Intel, que até aqui sempre teve vaga. Para a próxima versão, basta a entrada nova no `CHANGELOG.md` e rodar o workflow.
+
+Atenção: `liboah.dylib` aparece no `vmmap` de processos nativos também (o Finder tem), então não serve para dizer se um app roda pelo Rosetta. Quem diz é `lsappinfo info -app <nome>` (campo `Arch`).
+
 ## [1.4.2] - 2026-12-21
 
 ### Changed
