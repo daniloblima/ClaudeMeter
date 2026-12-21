@@ -53,6 +53,12 @@ Para retomar no futuro. Hoje a 1.4.1 instalada é só Intel e roda pelo Rosetta.
 
 Outra saída: se o autor original aceitar o PR #41 (issue #40), trazer o `upstream/main` com merge, como em 17/12, e gerar a partir daí.
 
+## [1.4.2] - 2026-12-21
+
+### Changed
+
+- Native Apple Silicon build (release built on `macos-latest` again; 1.4.1 was Intel-only)
+
 ## [1.4.1] - 2026-12-18
 
 ### Fixed
