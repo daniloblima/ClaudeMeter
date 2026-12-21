@@ -57,7 +57,7 @@ Outra saída: se o autor original aceitar o PR #41 (issue #40), trazer o `upstre
 
 ### Changed
 
-- Native Apple Silicon build (release built on `macos-latest` again; 1.4.1 was Intel-only)
+- Universal build (Apple Silicon and Intel) via `ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO`; 1.4.1 was Intel-only
 
 ## [1.4.1] - 2026-12-18
 
